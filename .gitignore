@@ -44,3 +44,10 @@ backend/setup.log
 backend/.venv/
 *.db-journal
 
+backend/var/
+backend/pytest.log
+backend/alembic_autogen.log
+backend/alembic_upgrade.log
+frontend/npm_install.log
+frontend/build.log
+smoke_test.log

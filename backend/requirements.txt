@@ -1,0 +1,24 @@
+# Direct dependencies of the SFD Academy API.
+# Exact resolved versions for this environment are recorded in requirements.lock.txt.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0.30
+alembic>=1.13
+pydantic>=2.8
+pydantic-settings>=2.4
+PyJWT>=2.9
+bcrypt>=4.2
+email-validator>=2.2
+python-multipart>=0.0.9
+httpx>=0.27
+pandas>=2.2
+psycopg[binary]>=3.2
+
+# Production, optional: Cloudflare R2 object storage driver
+# boto3>=1.35
+
+# Development / test
+pytest>=8.3
+pytest-asyncio>=0.24
+pytest-cov>=5.0
+ruff>=0.6
