@@ -1,0 +1,364 @@
+{
+  "source": "SFD_Football_Data_Academy.html",
+  "extracted_at": "2026-12-22T16:46:03.870Z",
+  "programme": {
+    "slug": "sfd-football-data-bootcamp-4-week",
+    "title": "SFD Football Data Academy — 4-Week Intensive Bootcamp",
+    "tagline": "From football understanding to data capability",
+    "description": "A practical, four-week learning programme covering JSON, Python, data engineering, statistics, performance analysis, recruitment intelligence, tactical analysis and introductory machine learning. Every module connects technical skills to real football problems and the SFD Football Intelligence ecosystem.",
+    "duration_weeks": 4
+  },
+  "week_themes": {
+    "1": "Data foundations & JSON",
+    "2": "Python & data engineering",
+    "3": "Football analytics & recruitment",
+    "4": "Visualisation, ML & capstone"
+  },
+  "modules": [
+    {
+      "week": 1,
+      "title": "Data literacy for football",
+      "topic": "Structured data, records, fields and data types",
+      "goal": "Understand how football information is represented before writing code.",
+      "learn": "A dataset is a structured collection of observations. A player record describes one player; a match-event record describes one action in a match. A field is an attribute such as player_id, position or event_type. Data types matter because a number, date and text value behave differently.",
+      "football": "An SFD player registry might store player_id as text, date_of_birth as a date, height_cm as a number and primary_position as a controlled text value. Consistent definitions allow records from different teams to be compared.",
+      "exercise": "Design a player record with at least 10 fields. For each field, write its data type, whether it is mandatory, and one validation rule.",
+      "code": "player = {\n    \"player_id\": \"SFD-001\",\n    \"name\": \"Player A\",\n    \"position\": \"CM\",\n    \"age\": 19,\n    \"minutes_played\": 900\n}\n\nprint(player[\"position\"])",
+      "deliverable": "A documented player data dictionary."
+    },
+    {
+      "week": 1,
+      "title": "JSON fundamentals",
+      "topic": "Objects, arrays, keys, values and valid JSON",
+      "goal": "Create and interpret machine-readable football records.",
+      "learn": "JSON is a text format for exchanging structured data. Objects use key-value pairs inside braces. Arrays hold ordered collections inside square brackets. Strings use double quotes; numbers and booleans do not. JSON does not support comments or trailing commas.",
+      "football": "A match can contain teams, lineups and event arrays. A player can have nested statistics. The structure must be valid before a Python program can reliably parse it.",
+      "exercise": "Create a valid JSON file for one team containing three players, each with an ID, position and preferred foot. Add a match object with date, competition and score.",
+      "code": "{\n  \"match_id\": \"SFD-M001\",\n  \"home_team\": \"Scorpions FC\",\n  \"away_team\": \"Opposition FC\",\n  \"score\": {\"home\": 2, \"away\": 1},\n  \"events\": [\n    {\"minute\": 12, \"type\": \"shot\"},\n    {\"minute\": 38, \"type\": \"goal\"}\n  ]\n}",
+      "deliverable": "A valid match.json file."
+    },
+    {
+      "week": 1,
+      "title": "Nested JSON and football events",
+      "topic": "Nested objects, arrays and event structures",
+      "goal": "Navigate event data and understand how actions are represented.",
+      "learn": "Nested JSON means an object or array can contain other objects or arrays. You access values by following the hierarchy of keys and indexes. Real event feeds often contain nested objects for teams, players, locations and action-specific details.",
+      "football": "A pass event may include a player, recipient, start location, end location, timestamp, outcome and type-specific attributes. A shot event may include body part, technique and outcome.",
+      "exercise": "Create five events: pass, carry, shot, tackle and interception. Include minute, team, player, location and outcome where appropriate.",
+      "code": "event = {\n  \"type\": \"Pass\",\n  \"minute\": 24,\n  \"player\": {\"id\": \"P-014\", \"name\": \"Player B\"},\n  \"location\": [42, 31],\n  \"pass\": {\"length\": 18.5, \"outcome\": \"complete\"}\n}\n\nprint(event[\"pass\"][\"outcome\"])",
+      "deliverable": "A small nested football events dataset."
+    },
+    {
+      "week": 1,
+      "title": "Schemas, quality and data validation",
+      "topic": "Required fields, nulls, consistency and provenance",
+      "goal": "Recognise unreliable data before it enters an analytics workflow.",
+      "learn": "A schema defines the expected structure and data types. Validation checks whether records meet those rules. Missing values, duplicate IDs, inconsistent position labels and impossible values can distort analysis. Provenance records where data came from and how it was changed.",
+      "football": "If one team records a defensive midfielder as DM and another as CDM, a controlled position dictionary can standardise both. A 140-minute appearance or negative minutes value should trigger review.",
+      "exercise": "Write five validation rules for a player-match dataset. Identify which fields may be null and explain why.",
+      "code": "required = [\"player_id\", \"match_id\", \"minutes\"]\nrecord = {\"player_id\": \"P-01\", \"match_id\": \"M-01\", \"minutes\": 90}\nmissing = [field for field in required if field not in record]\nprint(\"Missing fields:\", missing)",
+      "deliverable": "A simple data-quality checklist."
+    },
+    {
+      "week": 2,
+      "title": "Python essentials",
+      "topic": "Variables, strings, numbers, booleans and operators",
+      "goal": "Write small programs and understand how Python stores values.",
+      "learn": "A variable is a name that refers to a value. Python has types such as str, int, float and bool. Operators perform arithmetic and comparisons. Convert values deliberately; for example, numeric strings must be converted before mathematical operations.",
+      "football": "A script can calculate passing accuracy, goals per 90 or player age. It must handle zero denominators and missing values rather than silently producing invalid results.",
+      "exercise": "Write a script that accepts completed passes and attempted passes, then calculates passing accuracy to one decimal place. Handle zero attempts.",
+      "code": "completed = 57\nattempted = 65\n\nif attempted > 0:\n    accuracy = completed / attempted * 100\n    print(round(accuracy, 1))\nelse:\n    print(\"No pass attempts recorded\")",
+      "deliverable": "A passing-accuracy calculator."
+    },
+    {
+      "week": 2,
+      "title": "Python data structures and logic",
+      "topic": "Lists, dictionaries, conditions and loops",
+      "goal": "Work with collections of players and match events.",
+      "learn": "Lists store ordered collections. Dictionaries map keys to values. Conditions choose which instructions run. Loops repeat operations over collections. These structures are the foundation of data processing.",
+      "football": "A list can hold the squad. Each player can be a dictionary. A loop can calculate each player's minutes per appearance or filter players who meet a recruitment criterion.",
+      "exercise": "Create a list of five player dictionaries. Loop through them and print the names of players whose minutes are at least 500.",
+      "code": "squad = [\n {\"name\": \"A\", \"minutes\": 700},\n {\"name\": \"B\", \"minutes\": 420},\n {\"name\": \"C\", \"minutes\": 850}\n]\n\nfor player in squad:\n    if player[\"minutes\"] >= 500:\n        print(player[\"name\"])",
+      "deliverable": "A squad-filtering script."
+    },
+    {
+      "week": 2,
+      "title": "Functions, files and debugging",
+      "topic": "Reusable functions, JSON/CSV files and exceptions",
+      "goal": "Turn repeated calculations into reliable reusable code.",
+      "learn": "Functions package logic behind a name and accept inputs through parameters. return sends a result back to the caller. File handling lets Python read and write datasets. Exceptions let you handle expected failures, such as a missing file or invalid JSON.",
+      "football": "Create a reusable per-90 function rather than copying the same formula into every report. Separate data loading, cleaning, calculation and reporting into functions.",
+      "exercise": "Write functions for passing accuracy and goals per 90. Test normal input, zero minutes and missing data.",
+      "code": "def per90(value, minutes):\n    if minutes <= 0:\n        return None\n    return value / minutes * 90\n\nprint(per90(8, 720))",
+      "deliverable": "A reusable football metrics module."
+    },
+    {
+      "week": 2,
+      "title": "Pandas, NumPy and data cleaning",
+      "topic": "DataFrames, filtering, grouping and missing values",
+      "goal": "Analyse larger datasets without manually processing every row.",
+      "learn": "Pandas provides DataFrames for tabular data. You can filter rows, select columns, group records and calculate summaries. NumPy supports efficient numerical operations. Cleaning includes fixing data types, duplicates, missing values and inconsistent labels.",
+      "football": "A match dataset can be grouped by player to calculate total passes, shots and minutes. Per-90 metrics require aggregation at the correct level before division.",
+      "exercise": "Load a CSV of player-match statistics, inspect missing values, remove duplicates and calculate totals by player.",
+      "code": "import pandas as pd\n\ndf = pd.read_csv(\"player_match_stats.csv\")\ndf = df.drop_duplicates()\nsummary = df.groupby(\"player_id\").agg(\n    minutes=(\"minutes\", \"sum\"),\n    goals=(\"goals\", \"sum\")\n).reset_index()\nsummary[\"goals_per90\"] = summary[\"goals\"] / summary[\"minutes\"] * 90",
+      "deliverable": "A cleaned player performance dataset."
+    },
+    {
+      "week": 2,
+      "title": "APIs, SQL and relational databases",
+      "topic": "HTTP requests, JSON responses, tables, keys and joins",
+      "goal": "Understand how data moves between systems and how it is stored.",
+      "learn": "An API exposes data or functions through a defined interface. HTTP GET commonly retrieves data; responses often contain JSON. SQL queries relational tables. Primary keys identify records; foreign keys connect related tables. JOIN combines related records.",
+      "football": "A player table can connect to team membership, match appearances and event tables. A player identity should remain stable even when team membership changes.",
+      "exercise": "Sketch four related tables: Player, Team, Match and Appearance. Identify each primary key and foreign key. Write a SELECT query to retrieve players from one team.",
+      "code": "SELECT p.player_id, p.player_name, a.minutes_played\nFROM players AS p\nJOIN appearances AS a\n  ON a.player_id = p.player_id\nWHERE a.match_id = 'M-001';",
+      "deliverable": "A relational SFD football data model."
+    },
+    {
+      "week": 3,
+      "title": "Statistics for football analysis",
+      "topic": "Mean, median, spread, percentiles and sample size",
+      "goal": "Describe performance and understand uncertainty.",
+      "learn": "The mean is sensitive to extreme values; the median is more robust. Standard deviation describes spread. Percentiles locate an observation within a comparison group. Sample size affects how confidently you can interpret a metric.",
+      "football": "A striker's goals per 90 across two matches may be misleading. Compare players over sufficient minutes and consider role, competition level and quality of opportunities.",
+      "exercise": "Compare two players' match ratings using mean and median. Explain which player is more consistent and why the sample size matters.",
+      "code": "import statistics\nratings = [6.8, 7.1, 6.9, 7.0, 9.4]\nprint(\"Mean:\", statistics.mean(ratings))\nprint(\"Median:\", statistics.median(ratings))\nprint(\"Std dev:\", statistics.pstdev(ratings))",
+      "deliverable": "A short statistical comparison."
+    },
+    {
+      "week": 3,
+      "title": "Performance metrics and per-90 analysis",
+      "topic": "Attacking, defending, possession and normalisation",
+      "goal": "Calculate football indicators and interpret them in context.",
+      "learn": "Raw totals are affected by playing time. Per-90 metrics express event frequency relative to 90 minutes. Percentages need correct denominators. Metrics should have clear definitions and consistent event rules.",
+      "football": "Study goals, assists, shots, xG, xA, progressive passes, carries, final-third entries, tackles, interceptions, recoveries, pressures and duels. Distinguish event counts from rates and outcomes.",
+      "exercise": "Create a player comparison table using minutes, goals, shots, progressive passes, tackles and recoveries. Calculate per-90 rates and explain three limitations.",
+      "code": "def rate_per90(events, minutes):\n    return None if minutes == 0 else events / minutes * 90\n\nplayer = {\"minutes\": 810, \"goals\": 6, \"shots\": 24}\nprint(\"Goals/90:\", rate_per90(player[\"goals\"], player[\"minutes\"]))\nprint(\"Shots/90:\", rate_per90(player[\"shots\"], player[\"minutes\"]))",
+      "deliverable": "A two-player performance comparison."
+    },
+    {
+      "week": 3,
+      "title": "Tactical and team analytics",
+      "topic": "Progression, pressing, field tilt, transitions and structures",
+      "goal": "Connect tactical principles to observable indicators.",
+      "learn": "Tactical analysis asks what a team is trying to do, what actually happens and under which conditions. A metric is a proxy for behaviour, not the behaviour itself. Define the tactical question before selecting indicators.",
+      "football": "For a possession-based side, examine progression, central receptions, passing sequences and turnovers. For counterpressing, examine actions and recoveries after possession loss, with a clearly defined time window.",
+      "exercise": "Choose one Scorpions playing principle. Define the behaviour, the data needed, two indicators and one limitation. Explain how video review would validate the numbers.",
+      "code": "# Example analytical question\nprinciple = \"regain possession quickly after losing the ball\"\nindicators = [\n    \"time_to_recovery_seconds\",\n    \"regains_within_5_seconds\",\n    \"opponent_forward_progress_after_loss\"\n]\nprint(principle, indicators)",
+      "deliverable": "A tactical KPI definition sheet."
+    },
+    {
+      "week": 3,
+      "title": "Recruitment and player profiling",
+      "topic": "Position groups, role profiles, percentiles and shortlisting",
+      "goal": "Build evidence-led player comparisons without treating metrics as the whole player.",
+      "learn": "A role profile defines what a player must do in a specific team model. Benchmark players against relevant positional peers and competition context. Percentiles show relative standing, not absolute quality. Recruitment decisions also require video, context, availability and cost.",
+      "football": "A progressive number six may need press resistance, forward progression, defensive coverage and availability. A single composite score can hide trade-offs, so show component metrics and evidence.",
+      "exercise": "Write a role profile for a central midfielder. Select six measurable indicators, explain their direction of preference and identify at least three non-statistical scouting checks.",
+      "code": "role_profile = {\n \"role\": \"progressive number six\",\n \"indicators\": {\n   \"progressive_passes_per90\": \"higher\",\n   \"pass_completion_pct\": \"contextual\",\n   \"recoveries_per90\": \"higher\",\n   \"turnovers_under_pressure\": \"lower\"\n }\n}",
+      "deliverable": "A role-specific recruitment scorecard."
+    },
+    {
+      "week": 3,
+      "title": "Match analysis and reporting",
+      "topic": "Match workflow, evidence, interpretation and recommendations",
+      "goal": "Produce a concise report that coaches can act on.",
+      "learn": "A good report separates observation, evidence, interpretation and recommendation. Include the match context, sample limitations and definitions. Avoid claiming causation from simple correlations.",
+      "football": "Review build-up, progression, chance creation, defensive organisation and transitions. Combine event data with video and coach observations. Finish with a small number of prioritised actions.",
+      "exercise": "Produce a one-page report with three evidence-backed observations, two strengths, two risks and three coaching recommendations.",
+      "code": "report = {\n \"match_id\": \"M-001\",\n \"observation\": \"Progression through the left half-space was limited\",\n \"evidence\": [\"few receptions between lines\", \"low final-third entries\"],\n \"recommendation\": \"Review spacing and third-player support\"\n}",
+      "deliverable": "A match performance report."
+    },
+    {
+      "week": 4,
+      "title": "Visualisation and football dashboards",
+      "topic": "Matplotlib, Plotly, mplsoccer and clear communication",
+      "goal": "Present football information so staff can understand it quickly.",
+      "learn": "Visualisations should answer a question. Bar charts compare categories; line charts show change over time; scatter plots show relationships. Pitch plots show spatial actions but require correct coordinate definitions and orientation.",
+      "football": "Build player comparison charts, match trend charts, shot maps and passing networks. Label units, sample sizes and competition context. Avoid visual decoration that obscures the message.",
+      "exercise": "Create one chart comparing three players and one pitch visualisation showing event locations. Write a two-sentence interpretation for each.",
+      "code": "import matplotlib.pyplot as plt\nplayers = [\"A\", \"B\", \"C\"]\nprogressive_passes = [7.2, 5.8, 8.1]\nplt.bar(players, progressive_passes)\nplt.ylabel(\"Progressive passes per 90\")\nplt.title(\"Midfielder progression comparison\")\nplt.show()",
+      "deliverable": "A small football analytics dashboard or chart pack."
+    },
+    {
+      "week": 4,
+      "title": "Machine learning foundations",
+      "topic": "Features, targets, regression, classification and clustering",
+      "goal": "Understand what machine learning can and cannot tell you.",
+      "learn": "A feature is an input variable; a target is what a supervised model predicts. Regression predicts a numeric value; classification predicts a category; clustering groups observations without labelled outcomes. Train/test separation helps estimate performance on unseen data.",
+      "football": "A simple clustering exercise might group midfielders by statistical profile. A model predicting shot outcomes needs carefully defined features and enough representative data. Avoid leakage, overfitting and unsupported causal claims.",
+      "exercise": "For a player similarity model, define the population, six features, preprocessing steps and how you would evaluate whether the similar-player results are useful to scouts.",
+      "code": "from sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\n\n# X contains selected, cleaned player metrics\nX_scaled = StandardScaler().fit_transform(X)\nmodel = KMeans(n_clusters=4, random_state=42, n_init=\"auto\")\nclusters = model.fit_predict(X_scaled)",
+      "deliverable": "A documented machine-learning experiment plan."
+    },
+    {
+      "week": 4,
+      "title": "Capstone: SFD Football Intelligence prototype",
+      "topic": "Integrate ingestion, processing, analysis and recommendations",
+      "goal": "Demonstrate a complete beginner-to-foundation workflow.",
+      "learn": "A working prototype does not need to be production infrastructure. It must have a clear purpose, traceable data, reproducible calculations, understandable outputs and documented limitations. Keep raw data separate from transformed data.",
+      "football": "Build a small player registry, import a match or player dataset, validate records, calculate selected metrics, compare players and produce a visual report with recruitment or coaching implications.",
+      "exercise": "Complete the capstone checklist in Practical Projects. Present what the evidence supports, what it does not support and what additional data would improve the analysis.",
+      "code": "# Capstone pipeline outline\n# 1. Load source data\n# 2. Validate IDs, types and required fields\n# 3. Clean and standardise records\n# 4. Calculate metrics and benchmarks\n# 5. Visualise findings\n# 6. Write recommendations + limitations",
+      "deliverable": "An SFD Football Intelligence prototype and short technical report."
+    }
+  ],
+  "questions": [
+    {
+      "q": "Which JSON structure represents an ordered collection of events?",
+      "o": [
+        "Object",
+        "Array",
+        "Boolean",
+        "Number"
+      ],
+      "a": 1,
+      "e": "A JSON array is an ordered list of values and is commonly used for collections of match events."
+    },
+    {
+      "q": "What is the best reason to use a stable player_id?",
+      "o": [
+        "It makes the player faster",
+        "It uniquely identifies the player across teams and seasons",
+        "It replaces all scouting",
+        "It stores match scores"
+      ],
+      "a": 1,
+      "e": "A persistent identifier links a player's records even when team membership or displayed name changes."
+    },
+    {
+      "q": "What does a Python dictionary store?",
+      "o": [
+        "Only numbers",
+        "Key-value pairs",
+        "Only ordered text",
+        "Database tables"
+      ],
+      "a": 1,
+      "e": "Dictionaries map keys to values, making them useful for structured player and event records."
+    },
+    {
+      "q": "A player completes 45 of 60 passes. What is the completion percentage?",
+      "o": [
+        "60%",
+        "70%",
+        "75%",
+        "80%"
+      ],
+      "a": 2,
+      "e": "45 ÷ 60 × 100 = 75%. Always confirm the denominator."
+    },
+    {
+      "q": "Why use per-90 metrics?",
+      "o": [
+        "To remove all context",
+        "To account partially for different minutes played",
+        "To guarantee player quality",
+        "To avoid data cleaning"
+      ],
+      "a": 1,
+      "e": "Per-90 rates normalise event counts by playing time, but do not remove role, opposition or sample-size context."
+    },
+    {
+      "q": "What does a SQL foreign key do?",
+      "o": [
+        "Encrypts a table",
+        "Connects a record to a related record in another table",
+        "Sorts a chart",
+        "Creates a Python function"
+      ],
+      "a": 1,
+      "e": "A foreign key references a key in another table and represents a relationship between entities."
+    },
+    {
+      "q": "Which statement about correlation is correct?",
+      "o": [
+        "It proves causation",
+        "It always means one variable causes another",
+        "It describes association, not necessarily causation",
+        "It removes confounding factors"
+      ],
+      "a": 2,
+      "e": "Correlation measures association. Tactical context, confounders and causal design matter before making causal claims."
+    },
+    {
+      "q": "What is a feature in supervised machine learning?",
+      "o": [
+        "An input variable used by the model",
+        "The final report title",
+        "A database password",
+        "The model's logo"
+      ],
+      "a": 0,
+      "e": "Features are input variables used to make a prediction; the target is the outcome being predicted."
+    },
+    {
+      "q": "What is a percentile useful for in recruitment?",
+      "o": [
+        "Proving a player is better in every context",
+        "Showing relative standing within a defined comparison group",
+        "Replacing video scouting",
+        "Predicting transfer fees with certainty"
+      ],
+      "a": 1,
+      "e": "Percentiles show relative position in a peer group. The peer group and sample size must be appropriate."
+    },
+    {
+      "q": "What should a good analytical recommendation include?",
+      "o": [
+        "Only a metric ranking",
+        "A conclusion without evidence",
+        "Evidence, context, action and limitations",
+        "A prediction presented as certainty"
+      ],
+      "a": 2,
+      "e": "A defensible recommendation connects evidence to context and a practical action while acknowledging limitations."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Week 1 — SFD data dictionary",
+      "desc": "Define player, team, match and event entities. Specify field names, data types, required status and validation rules.",
+      "checks": [
+        "Player identity fields defined",
+        "Team and membership fields defined",
+        "Match and event fields defined",
+        "JSON sample validates",
+        "Definitions documented"
+      ]
+    },
+    {
+      "title": "Week 2 — Football data pipeline",
+      "desc": "Use Python to load a JSON or CSV file, validate it, clean it and export a processed dataset.",
+      "checks": [
+        "Raw file loaded",
+        "Required fields checked",
+        "Duplicates and nulls reviewed",
+        "Metrics calculated with functions",
+        "Processed output exported"
+      ]
+    },
+    {
+      "title": "Week 3 — Performance and recruitment report",
+      "desc": "Analyse a small player dataset, compare positional peers and make evidence-based recommendations.",
+      "checks": [
+        "Metrics defined",
+        "Per-90 calculations checked",
+        "Peer group justified",
+        "Video/context limitations stated",
+        "Shortlist rationale documented"
+      ]
+    },
+    {
+      "title": "Week 4 — Football Intelligence capstone",
+      "desc": "Connect the registry, pipeline, metrics and visual output into one repeatable workflow.",
+      "checks": [
+        "Data source and provenance recorded",
+        "Ingestion and validation work",
+        "Player comparison produced",
+        "At least two visualisations",
+        "Recommendations and limitations written"
+      ]
+    }
+  ]
+}
