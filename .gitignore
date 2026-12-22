@@ -37,3 +37,10 @@ pgdata/
 .idea/
 .DS_Store
 Thumbs.db
+
+# --- Scratch / tooling output ---
+var/
+backend/setup.log
+backend/.venv/
+*.db-journal
+
